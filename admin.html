@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b2621">
 <title>لوحة الإدارة | مكتب هلا الدوسري للمحاماة</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 
@@ -51,8 +53,8 @@
   <div class="wrap">
     <div class="dash__head">
       <div>
-        <h1 class="dash__title">طلبات الاستشارة</h1>
-        <p class="dash__sub">كل طلب يُرسل من الموقع يظهر هنا مباشرة.</p>
+        <h1 class="dash__title">لوحة الإدارة</h1>
+        <p class="dash__sub">طلبات العملاء ومحتوى الموقع في مكان واحد</p>
       </div>
       <div class="dash__user">
         <span id="admin-name"></span>
@@ -63,41 +65,68 @@
 
     <div class="dash__cards" id="metrics"></div>
 
-    <div class="panel">
+    <div class="tabs" id="tabs" role="tablist"></div>
+
+    <div class="panel" id="panel">
       <div class="panel__head">
-        <h2>سجل الطلبات</h2>
-        <div class="filters" id="filters"></div>
+        <h2 id="panel-title">سجل الطلبات</h2>
+        <div class="panel__tools">
+          <div class="filters" id="filters"></div>
+          <button class="btn btn--green" id="add-btn" hidden style="padding:9px 18px;font-size:13px">إضافة عنصر</button>
+        </div>
       </div>
       <div class="table-wrap">
         <table class="data">
-          <thead>
-            <tr>
-              <th>الرقم</th>
-              <th>العميل</th>
-              <th>مجال الممارسة</th>
-              <th>المكتب</th>
-              <th>التاريخ</th>
-              <th>الحالة</th>
-            </tr>
-          </thead>
-          <tbody id="requests-body"></tbody>
+          <thead id="table-head"></thead>
+          <tbody id="table-body"></tbody>
         </table>
       </div>
     </div>
 
-    <div class="panel" style="margin-top:24px">
-      <div class="panel__head"><h2>محتوى الموقع المسجّل في قاعدة البيانات</h2></div>
-      <div class="table-wrap">
-        <table class="data">
-          <thead>
-            <tr><th>مجال الممارسة</th><th>الأتعاب</th><th>الملفات</th><th>المكاتب</th></tr>
-          </thead>
-          <tbody id="content-body"></tbody>
-        </table>
-      </div>
+    <div class="panel" id="settings-panel" hidden>
+      <div class="panel__head"><h2>إعدادات الموقع</h2></div>
+      <div class="settings-form" id="settings-form"></div>
     </div>
   </div>
 </div>
+
+<!-- editor -->
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer__backdrop" data-close="drawer"></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer__head">
+      <h2 id="drawer-title">تعديل</h2>
+      <button class="drawer__close" data-close="drawer" aria-label="إغلاق">×</button>
+    </div>
+    <form id="editor-form" novalidate>
+      <div class="form-status" id="editor-status" role="status" aria-live="polite"></div>
+      <div id="editor-fields"></div>
+      <div class="drawer__actions">
+        <button class="btn btn--green" type="submit" id="editor-save">حفظ</button>
+        <button class="btn btn--ghost" type="button" data-close="drawer">إلغاء</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- confirm -->
+<div class="confirm" id="confirm" hidden>
+  <div class="confirm__backdrop" data-close="confirm"></div>
+  <div class="confirm__card" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">تأكيد الحذف</h2>
+    <p id="confirm-text"></p>
+    <div class="confirm__actions">
+      <button class="btn btn--danger" id="confirm-yes">نعم، احذف</button>
+      <button class="btn btn--ghost" data-close="confirm">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<footer class="credit-footer">
+  <span>تصميم وتطوير <a href="https://github.com/OmarAbdElAziz2" target="_blank" rel="noopener">Omar Abdelaziz</a></span>
+</footer>
 
 <script src="assets/js/data.js"></script>
 <script src="assets/js/api.js"></script>

@@ -17,6 +17,7 @@ const siteSchema = new Schema({
 }, { timestamps: true });
 
 const practiceAreaSchema = new Schema({
+  id: { type: String, index: true },
   slug: { type: String, required: true, unique: true, index: true },
   title: { type: String, required: true },
   icon: { type: String, default: "scales" },
@@ -25,9 +26,10 @@ const practiceAreaSchema = new Schema({
   unit: { type: String, default: "استشارة" },
   matters: { type: Number, default: 0 },
   order: { type: Number, default: 0 }
-}, { timestamps: true });
+}, { timestamps: true, id: false });
 
 const teamMemberSchema = new Schema({
+  id: { type: String, index: true },
   name: { type: String, required: true },
   role: { type: String, required: true },
   focus: { type: String, default: "" },
@@ -35,18 +37,20 @@ const teamMemberSchema = new Schema({
   photo: { type: String, default: "" },
   bio: { type: String, default: "" },
   order: { type: Number, default: 0 }
-}, { timestamps: true });
+}, { timestamps: true, id: false });
 
 const branchSchema = new Schema({
+  id: { type: String, index: true },
   city: { type: String, required: true },
   label: { type: String, default: "" },
   address: { type: String, required: true },
   phone: { type: String, required: true },
   hours: { type: String, default: "" },
   map: { type: String, default: "" }
-}, { timestamps: true });
+}, { timestamps: true, id: false });
 
 const insightSchema = new Schema({
+  id: { type: String, index: true },
   slug: { type: String, required: true, unique: true },
   category: { type: String, default: "" },
   date: { type: String, default: "" },
@@ -55,15 +59,16 @@ const insightSchema = new Schema({
   excerpt: { type: String, default: "" },
   image: { type: String, default: "" },
   order: { type: Number, default: 0 }
-}, { timestamps: true });
+}, { timestamps: true, id: false });
 
 const testimonialSchema = new Schema({
+  id: { type: String, index: true },
   quote: { type: String, required: true },
   author: { type: String, required: true },
   title: { type: String, default: "" },
   rating: { type: Number, default: 5, min: 0, max: 5 },
   order: { type: Number, default: 0 }
-}, { timestamps: true });
+}, { timestamps: true, id: false });
 
 const consultationSchema = new Schema({
   reference: { type: String, required: true, unique: true, index: true },
