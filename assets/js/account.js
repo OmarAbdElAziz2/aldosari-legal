@@ -76,7 +76,7 @@
     });
 
     var session = api.session();
-    if (session) showDash(session.user);
+    if (session && session.user.role === "client") showDash(session.user);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

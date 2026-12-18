@@ -39,7 +39,15 @@ window.API_SLUG = "aldosari-legal";
   function localRequests() {
     var stored = read(LS_REQUESTS, null);
     if (stored && Array.isArray(stored.items)) return stored;
-    var seeded = { items: JSON.parse(JSON.stringify(window.SEED.consultations)), next: 118 };
+    var areas = window.SEED.practice_areas || [];
+    var items = JSON.parse(JSON.stringify(window.SEED.consultations)).map(function (item) {
+      if (!item.area_title) {
+        var match = areas.filter(function (a) { return a.slug === item.area; })[0];
+        if (match) item.area_title = match.title;
+      }
+      return item;
+    });
+    var seeded = { items: items, next: 118 };
     write(LS_REQUESTS, seeded);
     return seeded;
   }

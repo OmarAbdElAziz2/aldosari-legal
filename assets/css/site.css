@@ -762,6 +762,12 @@ button { font-family: inherit; }
 .dash__title { font-family: var(--font-display); font-size: 30px; font-weight: 700; margin: 0; color: var(--green-900); }
 .dash__sub { font-size: 13.5px; color: var(--muted); margin: 4px 0 0; }
 .dash__user { display: flex; align-items: center; gap: 14px; font-size: 13.5px; color: var(--ink-soft); }
+.dash__user .btn--ghost {
+  color: var(--green-800);
+  border-color: var(--line);
+  background: #fffdf8;
+}
+.dash__user .btn--ghost:hover { background: var(--cream-200); border-color: var(--brass-soft); }
 .dash__cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
 .metric {
   background: #fffdf8;
