@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة الإدارة | مكتب هلا الدوسري للمحاماة</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<!-- login -->
+<div class="login-shell" id="login-view">
+  <div class="login-card">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 48 56" fill="none">
+          <path d="M24 2.5 44 9v18.5C44 40 35.4 49.3 24 53.5 12.6 49.3 4 40 4 27.5V9z" stroke="#a9824a" stroke-width="1.6"/>
+          <path d="M15.5 35V20.5l8.5 5 8.5-5V35" stroke="#0b2621" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">Hala M. Aldosari</span>
+        <span class="brand__tagline">Saudi Legal Group</span>
+      </span>
+    </div>
+    <h1>لوحة الإدارة</h1>
+    <p class="sub">الدخول مخصص لفريق المكتب</p>
+    <div class="form-status" id="login-status" role="status" aria-live="polite"></div>
+    <form id="login-form">
+      <div class="field">
+        <label for="l-email">البريد الإلكتروني</label>
+        <input id="l-email" type="email" autocomplete="username" required placeholder="admin@aldosari-legal.sa">
+      </div>
+      <div class="field">
+        <label for="l-password">كلمة المرور</label>
+        <input id="l-password" type="password" autocomplete="current-password" required placeholder="••••••••">
+      </div>
+      <button class="btn btn--green btn--full" type="submit" id="login-btn">دخول</button>
+    </form>
+    <p class="hint">حساب تجريبي: <code>admin@aldosari-legal.sa</code> / <code>Admin@2026</code></p>
+    <a class="back-link" href="index.html">← العودة إلى الموقع</a>
+  </div>
+</div>
+
+<!-- dashboard -->
+<div class="dash" id="dash-view" hidden>
+  <div class="wrap">
+    <div class="dash__head">
+      <div>
+        <h1 class="dash__title">طلبات الاستشارة</h1>
+        <p class="dash__sub">كل طلب يُرسل من الموقع يظهر هنا مباشرة.</p>
+      </div>
+      <div class="dash__user">
+        <span id="admin-name"></span>
+        <a class="btn btn--ghost" href="index.html" style="padding:8px 18px;font-size:13px">الموقع</a>
+        <button class="btn btn--green" id="logout-btn" style="padding:8px 18px;font-size:13px">خروج</button>
+      </div>
+    </div>
+
+    <div class="dash__cards" id="metrics"></div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h2>سجل الطلبات</h2>
+        <div class="filters" id="filters"></div>
+      </div>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr>
+              <th>الرقم</th>
+              <th>العميل</th>
+              <th>مجال الممارسة</th>
+              <th>المكتب</th>
+              <th>التاريخ</th>
+              <th>الحالة</th>
+            </tr>
+          </thead>
+          <tbody id="requests-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:24px">
+      <div class="panel__head"><h2>محتوى الموقع المسجّل في قاعدة البيانات</h2></div>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th>مجال الممارسة</th><th>الأتعاب</th><th>الملفات</th><th>المكاتب</th></tr>
+          </thead>
+          <tbody id="content-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>
